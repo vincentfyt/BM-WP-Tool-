@@ -1,0 +1,303 @@
+/* ==================== 
+   Sankey 公司流动图样式
+   ==================== */
+
+.sankey-chart-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.sankey-chart-container .section-title {
+  color: #fff;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sankey-wrapper {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+.sankey-wrapper svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 图例 */
+.sankey-legend {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sankey-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sankey-legend .legend-box {
+  width: 20px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.sankey-legend .legend-box.retain {
+  background: rgba(16, 185, 129, 0.6);
+}
+
+.sankey-legend .legend-box.add {
+  background: rgba(59, 130, 246, 0.6);
+}
+
+.sankey-legend .legend-box.remove {
+  background: rgba(239, 68, 68, 0.6);
+}
+
+/* 统计摘要卡片 */
+.sankey-summary {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.sankey-summary .summary-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 14px 20px;
+  min-width: 180px;
+  text-align: center;
+}
+
+.summary-card .card-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-card .card-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.summary-card .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.summary-card .stat-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.summary-card .stat-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.summary-card .stat-item.retain .stat-value {
+  color: #10b981;
+}
+
+.summary-card .stat-item.add .stat-value {
+  color: #3b82f6;
+}
+
+.summary-card .stat-item.remove .stat-value {
+  color: #ef4444;
+}
+
+.summary-card .card-rate {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.summary-card .card-rate strong {
+  color: #10b981;
+  font-size: 14px;
+}
+
+/* 空状态 */
+.sankey-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sankey-chart-empty .empty-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.sankey-chart-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .sankey-legend {
+    gap: 16px;
+  }
+  
+  .sankey-summary {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .sankey-summary .summary-card {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+
+
+/* 同年对比视图样式 - 添加到 sankey-chart.css */
+
+.same-year-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 30px 20px;
+}
+
+.year-summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 50px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 16px;
+}
+
+.year-badge {
+  font-size: 28px;
+  font-weight: 700;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.15);
+  padding: 8px 24px;
+  border-radius: 8px;
+}
+
+.company-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.count-number {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.count-label {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stability-breakdown {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.breakdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 24px;
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: 12px;
+  min-width: 100px;
+}
+
+.breakdown-item .item-icon {
+  font-size: 24px;
+}
+
+.breakdown-item .item-count {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.breakdown-item .item-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.breakdown-item.core {
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.breakdown-item.core .item-count {
+  color: #f59e0b;
+}
+
+.breakdown-item.frequent {
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.breakdown-item.frequent .item-count {
+  color: #3b82f6;
+}
+
+.breakdown-item.volatile {
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.breakdown-item.volatile .item-count {
+  color: #8b5cf6;
+}
+
+.same-year-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+.same-year-note .note-icon {
+  font-size: 16px;
+}

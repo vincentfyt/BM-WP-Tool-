@@ -1,0 +1,252 @@
+/* ==================== 
+   四分位数趋势折线图样式
+   ==================== */
+
+.quartile-chart-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.quartile-chart-container .section-title {
+  color: #fff;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.chart-wrapper svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 图例 */
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chart-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.legend-line {
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-area {
+  width: 20px;
+  height: 12px;
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 2px;
+}
+
+/* 数值表格 */
+.chart-table {
+  overflow-x: auto;
+}
+
+.chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 10px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chart-table th {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.chart-table td {
+  color: #fff;
+}
+
+.chart-table .row-label {
+  text-align: left;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chart-table .highlight-row {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.chart-table .highlight-row td {
+  font-weight: 600;
+}
+
+.chart-table .change-up {
+  color: #10b981;
+}
+
+.chart-table .change-down {
+  color: #ef4444;
+}
+
+/* 空状态 */
+.quartile-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.quartile-chart-empty .empty-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.quartile-chart-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .chart-legend {
+    gap: 12px;
+  }
+  
+  .chart-table th,
+  .chart-table td {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
+
+/* 变化摘要 */
+.chart-summary {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.summary-item .summary-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.summary-item .summary-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.summary-item .summary-value.up {
+  color: #10b981;
+}
+
+.summary-item .summary-value.down {
+  color: #ef4444;
+}
+
+.summary-item .summary-value.stable {
+  color: #f59e0b;
+}
+
+/* 稳定性计算说明 */
+.chart-note {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.note-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 12px;
+}
+
+.note-content {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.note-icon {
+  font-size: 14px;
+}
+
+.note-icon.up { color: #10b981; }
+.note-icon.down { color: #ef4444; }
+.note-icon.stable { color: #f59e0b; }
+
+.note-formula {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.note-formula code {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  color: #a5b4fc;
+  background: rgba(165, 180, 252, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.note-unit {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}

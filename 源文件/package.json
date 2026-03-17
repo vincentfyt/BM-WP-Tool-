@@ -1,0 +1,52 @@
+{
+  "name": "tp-workpaper-generator",
+  "version": "1.4.7",
+  "description": "转让定价工作底稿AI生成器",
+  "main": "src/main/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"wait-on http://localhost:5173 && npm run dev:main\"",
+    "dev:main": "electron .",
+    "dev:renderer": "vite",
+    "build": "vite build && electron-builder",
+    "build:win": "vite build && electron-builder --win",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "axios": "^1.13.2",
+    "d3-scale": "^4.0.2",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "httpntlm": "^1.8.13",
+    "leaflet": "^1.9.4",
+    "nodemailer": "^6.9.0",
+    "react-leaflet": "^4.2.1",
+    "react-simple-maps": "^3.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^8.2.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite": "^5.0.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.pwc.tp-workpaper",
+    "productName": "TP Workpaper Generator",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
